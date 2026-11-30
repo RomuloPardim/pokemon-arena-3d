@@ -46,9 +46,26 @@ $('#ctrlHint').innerHTML = isTouch
   ? 'Celular: joystick à esquerda para mover, botões à direita para os golpes (mira automática) e o botão PULO para esquivar. Toque nos retratos do topo para trocar de Pokémon. Pegue os itens que aparecem no mapa!'
   : 'PC: WASD ou setas para mover • mouse para mirar • clique ou teclas 1-4 para os golpes • Espaço (ou botão direito) para pular e esquivar • clique no retrato do seu time para trocar de Pokémon • P pausa. Pegue os itens que aparecem no mapa!';
 
+/* ----- Menu principal em blocos (igual ao 3D) ----- */
+const ARTE_HOME = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${id}.png`;
+const NOME_DIFIC = { easy: 'Fácil', normal: 'Normal', hard: 'Difícil' };
+function desenharArenaMini(){
+  const c = $('#arenaMini'), g = c.getContext('2d'), m = MAPBYID[S.mapa];
+  g.clearRect(0, 0, c.width, c.height);
+  if (m) { g.imageSmoothingEnabled = false; g.drawImage(buildThumb(m), 0, 0, c.width, c.height); }
+  else { g.font = '64px sans-serif'; g.textAlign = 'center'; g.fillText('🎲', c.width/2, c.height/2 + 22); }
+  $('#arenaNome').textContent = m ? m.nome : 'Sorteada a cada luta';
+}
+
 function renderHome(){
   renderMaps();
   $('#teamCount').textContent = `${S.team.length}/${S.size}`;
+  $('#equipeSub').textContent = S.team.length ? `${S.team.length} de ${S.size} · toque para mudar` : 'Toque para escolher seus Pokémon';
+  const arte = S.team.length ? S.team.slice(0, 2) : [6, 25];
+  $('#arteCombate').innerHTML = arte.map((id, k) => `<img class="mnArte a${k}" src="${ARTE_HOME(id)}" alt="" onerror="this.remove()">`).join('');
+  $('#dificNome').textContent = NOME_DIFIC[S.diff];
+  $('#tamanhoNome').textContent = `${S.size} contra ${S.size}`;
+  desenharArenaMini();
   let h = '';
   for (let i=0;i<6;i++){
     if (i >= S.size) { h += `<div class="slot" style="opacity:.25">—</div>`; continue; }
@@ -56,10 +73,35 @@ function renderHome(){
     h += p ? `<div class="slot full" data-i="${i}">${sprHTML(p,40)}<span class="x">✕</span></div>` : `<div class="slot" data-add>+</div>`;
   }
   $('#homeSlots').innerHTML = h;
-  $('#homeSlots').querySelectorAll('.slot.full').forEach(s => s.onclick = () => { S.team.splice(+s.dataset.i,1); save(); renderHome(); });
-  $('#homeSlots').querySelectorAll('[data-add]').forEach(s => s.onclick = openBuilder);
+  $('#homeSlots').querySelectorAll('.slot.full').forEach(s => s.onclick = e => { e.stopPropagation(); S.team.splice(+s.dataset.i,1); save(); renderHome(); });
+  $('#homeSlots').querySelectorAll('[data-add]').forEach(s => s.onclick = e => { e.stopPropagation(); openBuilder(); });
 }
 $('#btnTeam').onclick = openBuilder;
+$('#btnTeam').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBuilder(); } };
+// Opções: a tela com as configurações (o bloco Arena abre direto na lista de mapas)
+function abrirOpcoes(alvo){ show('opcoes'); if (alvo) $(alvo).scrollIntoView({ block: 'center' }); }
+$('#btnOpcoes').onclick = () => abrirOpcoes();
+$('#btnArena').onclick = () => abrirOpcoes('#mapList');
+$('#oBack').onclick = () => { show('home'); renderHome(); };
+// Dificuldade e Tamanho trocam a cada toque, "clicando" no botão certo das Opções
+$('#btnDific').onclick = () => {
+  const ordem = ['easy', 'normal', 'hard'], prox = ordem[(ordem.indexOf(S.diff) + 1) % 3];
+  $(`#segDiff button[data-v="${prox}"]`).click(); renderHome();
+};
+$('#btnTamanho').onclick = () => $(`#segSize button[data-v="${S.size === 3 ? 6 : 3}"]`).click();   // o segSize já chama renderHome
+// Aleatória: sorteia time e arena só para esta luta; a sua equipe salva continua igual
+$('#btnAleatoria').onclick = () => {
+  const meu = S.team.slice(), mapa = S.mapa;
+  S.team = POKES.map(p => p.id).sort(() => Math.random() - .5).slice(0, S.size);
+  S.mapa = 'aleatorio';
+  startBattle();
+  S.team = meu; S.mapa = mapa;
+};
+// a barra de baixo descreve o bloco embaixo do mouse ou em foco
+const descreverBloco = e => { const el = e.target.closest('[data-desc]'); if (el) $('#mnDesc').textContent = el.dataset.desc; };
+$('#mnGrade').addEventListener('mouseover', descreverBloco);
+$('#mnGrade').addEventListener('focusin', descreverBloco);
+$('#mnDesc').textContent = $('#btnPlay').dataset.desc;
 $('#btnPlay').onclick = () => {
   if (S.team.length < S.size) fillRandom();
   startBattle();

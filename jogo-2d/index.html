@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Pokémon Arena — Real Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -19,23 +19,47 @@
   <div id="abFila"></div>
 </section>
 
-<!-- HOME -->
+<!-- HOME: menu em blocos, igual ao jogo 3D -->
 <section id="home" class="screen hidden">
-  <div class="logo">POKÉMON ARENA<small>REAL TIME</small></div>
+  <header class="mnTopo">
+    <h1 class="mnTitulo">MENU</h1>
+    <div class="mnLogo">POKÉMON ARENA <span>2D</span></div>
+    <div class="mnPerfil"><span class="mnAvatar"></span><div><small>SUA EQUIPE</small><b id="teamCount">0/6</b></div></div>
+  </header>
+  <div class="mnGrade" id="mnGrade">
+    <button class="mnBloco mnCombate" id="btnPlay" style="--i:0" data-desc="Sua equipe contra uma equipe sorteada da CPU. Se faltar Pokémon, o jogo completa.">
+      <span id="arteCombate"></span><span class="mnNome">COMBATE</span><small class="mnSub">Sua equipe contra a CPU</small></button>
+    <div class="mnBloco mnEquipe" id="btnTeam" role="button" tabindex="0" style="--i:1" data-desc="Escolha os seus Pokémon. Toque num retrato para tirar ele da equipe.">
+      <span class="mnNome">EQUIPE</span><small class="mnSub" id="equipeSub"></small><div class="slots" id="homeSlots"></div></div>
+    <button class="mnBloco mnArena" id="btnArena" style="--i:2" data-desc="Escolha o mapa: cada arena tem uma mecânica diferente.">
+      <canvas id="arenaMini" width="216" height="146"></canvas><span class="mnNome">ARENA</span><small class="mnSub" id="arenaNome"></small></button>
+    <button class="mnBloco mnAleatoria" id="btnAleatoria" style="--i:3" data-desc="Luta rápida com time e arena sorteados. A sua equipe salva não muda.">
+      <span class="mnIcone"><svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="9"/><g fill="#0004"><circle cx="22" cy="22" r="4.5"/><circle cx="42" cy="22" r="4.5"/><circle cx="32" cy="32" r="4.5"/><circle cx="22" cy="42" r="4.5"/><circle cx="42" cy="42" r="4.5"/></g></svg></span><span class="mnNome">ALEATÓRIA</span><small class="mnSub">Time e arena sorteados</small></button>
+    <button class="mnBloco mnDific" id="btnDific" style="--i:4" data-desc="Toque para trocar: Fácil, Normal ou Difícil.">
+      <span class="mnIcone"><svg viewBox="0 0 64 64"><rect x="8" y="38" width="12" height="18" rx="3"/><rect x="26" y="24" width="12" height="32" rx="3"/><rect x="44" y="8" width="12" height="48" rx="3"/></svg></span><span class="mnNome">DIFICULDADE</span><small class="mnSub" id="dificNome"></small></button>
+    <button class="mnBloco mnTamanho" id="btnTamanho" style="--i:5" data-desc="Toque para trocar entre 3 contra 3 e 6 contra 6.">
+      <span class="mnIcone"><svg viewBox="0 0 64 64"><g><rect x="4" y="16" width="9" height="9" rx="2"/><rect x="4" y="28" width="9" height="9" rx="2"/><rect x="4" y="40" width="9" height="9" rx="2"/><rect x="51" y="16" width="9" height="9" rx="2"/><rect x="51" y="28" width="9" height="9" rx="2"/><rect x="51" y="40" width="9" height="9" rx="2"/></g><path d="M22 22l9 10-9 10M42 22l-9 10 9 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mnNome">TAMANHO</span><small class="mnSub" id="tamanhoNome"></small></button>
+    <button class="mnBloco mnCinza" id="btnOpcoes" style="--i:6" data-desc="Som, música, efeitos visuais, mira e arena.">
+      <span class="mnIcone"><svg viewBox="0 0 64 64"><path d="M27 6h10l2 8 6 3 7-4 7 7-4 7 3 6 8 2v10l-8 2-3 6 4 7-7 7-7-4-6 3-2 8H27l-2-8-6-3-7 4-7-7 4-7-3-6-8-2V27l8-2 3-6-4-7 7-7 7 4 6-3z"/><circle cx="32" cy="32" r="9" fill="#0005"/></svg></span><span class="mnNome">OPÇÕES</span></button>
+    <button class="mnBloco mnCinza" id="btnCtrl" style="--i:7" data-desc="Veja e mude as teclas do teclado.">
+      <span class="mnIcone"><svg viewBox="0 0 64 64"><path d="M14 20h36a10 10 0 0 1 10 10l2 14a7 7 0 0 1-12 5l-6-7H20l-6 7a7 7 0 0 1-12-5l2-14a10 10 0 0 1 10-10z"/><g fill="#0005"><rect x="15" y="27" width="4" height="12"/><rect x="11" y="31" width="12" height="4"/><circle cx="44" cy="29" r="3"/><circle cx="50" cy="35" r="3"/></g></svg></span><span class="mnNome">CONTROLES</span></button>
+  </div>
+  <p class="mnDesc" id="mnDesc"></p>
+  <p class="credits">Projeto de estudo, sem fins comerciais. Pokémon © Nintendo / Game Freak / The Pokémon Company.<br>
+  Sprites: PokeAPI, Pokémon Showdown (menus) e PMD Sprite Collab (batalha, 8 direções, CC BY-NC 4.0).</p>
+</section>
+ 
+<!-- OPÇÕES: as configurações que antes ficavam empilhadas na tela inicial -->
+<section id="opcoes" class="screen hidden">
+  <div class="bhead"><button class="smbtn" id="oBack">‹ Voltar</button><h2>OPÇÕES</h2></div>
   <div class="wrap">
-    <button class="bigbtn b-yel" id="btnTeam"><span>⚑ MONTAR EQUIPE</span><span id="teamCount">0/6</span></button>
-    <button class="bigbtn b-grn" id="btnPlay"><span>▶ INICIAR BATALHA</span><span>›</span></button>
-    <div class="panel">
-      <div class="lbl">SUA EQUIPE</div>
-      <div class="slots" id="homeSlots"></div>
-    </div>
+    <div class="panel"><div class="lbl">ARENA</div><div class="maps" id="mapList"></div></div>
     <div class="row">
       <div class="panel"><div class="lbl">TAMANHO DO TIME</div>
         <div class="seg" id="segSize"><button data-v="3">3 x 3</button><button data-v="6">6 x 6</button></div></div>
       <div class="panel"><div class="lbl">DIFICULDADE</div>
         <div class="seg" id="segDiff"><button data-v="easy">Fácil</button><button data-v="normal">Normal</button><button data-v="hard">Difícil</button></div></div>
     </div>
-    <div class="panel"><div class="lbl">MAPA</div><div class="maps" id="mapList"></div></div>
     <div class="row">
       <div class="panel"><div class="lbl">EFEITOS SONOROS</div>
         <div class="seg" id="segSom"><button data-v="1">Ligado</button><button data-v="0">Desligado</button></div></div>
@@ -45,14 +69,11 @@
     <div class="row">
       <div class="panel"><div class="lbl">EFEITOS VISUAIS</div>
         <div class="seg" id="segFx"><button data-v="completo">Completo</button><button data-v="leve">Leve</button></div></div>
+      <div class="panel" id="aimPanel"><div class="lbl">MIRA (PC)</div>
+        <div class="seg" id="segAim"><button data-v="mouse">Mouse</button><button data-v="auto">Automática</button></div></div>
     </div>
-    <div class="panel" id="aimPanel"><div class="lbl">MIRA (PC)</div>
-      <div class="seg" id="segAim"><button data-v="mouse">Mouse</button><button data-v="auto">Automática</button></div></div>
-    <button class="bigbtn b-blu" id="btnCtrl"><span>⌨ CONTROLES</span><span>›</span></button>
     <p class="hint" id="ctrlHint"></p>
   </div>
-  <p class="credits">Projeto de estudo, sem fins comerciais. Pokémon © Nintendo / Game Freak / The Pokémon Company.<br>
-  Sprites: PokeAPI, Pokémon Showdown (menus) e PMD Sprite Collab (batalha, 8 direções, CC BY-NC 4.0).</p>
 </section>
 
 <!-- BUILDER -->
