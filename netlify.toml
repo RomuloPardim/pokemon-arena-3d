@@ -5,3 +5,11 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+# O site do 2D (pokemon-arena-battle-2d) publica este mesmo repositório.
+# Esta regra faz o endereço dele mostrar a pasta jogo-2d, e não o jogo 3D da raiz.
+[[redirects]]
+  from = "https://pokemon-arena-battle-2d.netlify.app/*"
+  to = "/jogo-2d/:splat"
+  status = 200
+  force = true
