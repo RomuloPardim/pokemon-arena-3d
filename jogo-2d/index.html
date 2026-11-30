@@ -76,7 +76,7 @@
   </div>
 </section>
 
-<!-- BUILDER -->
+<!-- BUILDER: grade de Pokémon + painel 1P, igual à seleção do 3D -->
 <section id="builder" class="screen hidden">
   <div class="bhead">
     <button class="smbtn" id="bBack">‹ Voltar</button>
@@ -85,9 +85,11 @@
     <button class="smbtn" id="bClear">Limpar</button>
     <button class="smbtn go" id="bGo">Batalhar ▶</button>
   </div>
-  <div class="row" style="align-items:center"><input class="search" id="bSearch" placeholder="Buscar nome ou nº..."></div>
-  <div class="chips" id="bChips"></div>
-  <div class="grid" id="bGrid"></div>
+  <div class="bFiltros"><input class="search" id="bSearch" placeholder="Buscar nome ou nº..."><div class="chips" id="bChips"></div></div>
+  <div class="bCorpo">
+    <div class="grid" id="bGrid"></div>
+    <aside class="bPainel" id="bPainel"></aside>
+  </div>
 </section>
 
 <!-- BATTLE -->

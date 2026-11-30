@@ -349,3 +349,59 @@ body.touch #btnOpcoes { grid-column: 3 / 5; }   /* no celular o bloco Controles 
   .psTime { margin-bottom: 4px; } .psGolpes { gap: 3px; margin-bottom: 4px; } .psGolpes li { padding: 2px 6px; font-size: 11px; } .psDica { display: none; }
 }
 @media (max-width: 600px) and (orientation: portrait) { .psMenu { grid-template-columns: 1fr; } .psPainel { max-height: 45vh; } }
+/* =========================================================
+   MONTAR EQUIPE igual à seleção do jogo 3D (grade + painel 1P)
+   ========================================================= */
+#builder { display: flex; flex-direction: column; gap: 8px; overflow: hidden; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); }
+#builder .bhead { position: static; padding: 0; }
+.bFiltros { display: flex; gap: 10px; align-items: center; }
+.bFiltros .search { flex: 0 0 220px; }
+.bFiltros .chips { flex: 1; flex-wrap: nowrap; overflow-x: auto; margin: 0; padding-bottom: 2px; }
+.bFiltros .chip { flex: 0 0 auto; }
+.bCorpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 34%); gap: 12px; }
+.bCorpo .grid { overflow-y: auto; align-content: start; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 2px 4px 10px 2px; }
+.bCorpo .card { padding: 6px; border-radius: 10px; text-align: center; }
+.bCorpo .card .im { height: 64px; } .bCorpo .card .im img { max-height: 62px; min-height: 40px; }
+.bCorpo .card .nm { font-size: 12px; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bCorpo .card .tchip { font-size: 9px; padding: 1px 5px; }
+.bCorpo .card .mini { display: none; }
+.bPainel { position: relative; min-height: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 8px; padding: 12px 30px 12px 16px;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 10px, transparent 10px 24px), linear-gradient(115deg, #d8343f, #7d1424);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); animation: spEntra .35s ease-out backwards; }
+@keyframes spEntra { from { transform: translateY(20px); opacity: 0; } }
+.spTopo { display: flex; align-items: center; gap: 10px; }
+.spTag { padding: 0 10px; transform: skewX(-12deg); background: #fff; color: #b3202d; font-family: Rubik, system-ui, sans-serif; font-weight: 900; font-style: italic; font-size: 20px; line-height: 1.25; }
+.spCtrl { flex: 1; font-size: 12px; opacity: .85; }
+.spConta { font-family: var(--pix); font-size: 11px; color: var(--yel); }
+.spInfo { display: grid; grid-template-columns: minmax(80px, 42%) minmax(0, 1fr); gap: 12px; align-items: center; min-height: 0; overflow: hidden; }
+.spArte { width: 100%; height: 100%; max-height: 220px; min-height: 0; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); animation: spSurge .3s ease-out; }
+@keyframes spSurge { from { transform: scale(.85) translateY(8px); opacity: 0; } }
+.spTexto { min-width: 0; }
+.spTexto small { font-size: 11px; opacity: .8; }
+.spTexto h3 { font-family: Rubik, system-ui, sans-serif; font-weight: 900; font-style: italic; font-size: clamp(18px, 2.4vw, 32px); line-height: 1.05; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.3); overflow-wrap: anywhere; }
+.spTexto .tipos { margin: 4px 0 6px; }
+.spGolpes { list-style: none; display: grid; gap: 3px; }
+.spGolpes li { padding: 2px 8px; border-left: 4px solid var(--c); border-radius: 3px; background: rgba(0,0,0,.3); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bAcoes { display: flex; gap: 8px; } .bAcoes .smbtn { flex: 1; padding: 8px; }
+.bPainel .bSlots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.bPainel .slot { background: rgba(0,0,0,.28); border-color: rgba(255,255,255,.35); border-radius: 8px; font-size: 13px; }
+.bPainel .slot.full { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.6); cursor: pointer; }
+@media (max-height: 500px) and (orientation: landscape) {
+  #builder { gap: 5px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; }
+  #builder .bhead h2 { font-size: 10px; min-width: 0; } #builder .smbtn { padding: 6px 10px; font-size: 12px; }
+  .bFiltros .search { flex-basis: 150px; padding: 6px 10px; font-size: 13px; } .bFiltros .chip { padding: 4px 8px; font-size: 11px; }
+  .bCorpo { grid-template-columns: minmax(0, 1fr) minmax(230px, 38%); gap: 8px; }
+  .bCorpo .grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 5px; }
+  .bCorpo .card { padding: 3px; } .bCorpo .card .im { height: 42px; } .bCorpo .card .im img { max-height: 40px; min-height: 30px; }
+  .bCorpo .card .num, .bCorpo .card .tchip { display: none; } .bCorpo .card .nm { font-size: 10px; }
+  .bPainel { padding: 6px 24px 6px 10px; gap: 4px; }
+  .spTag { font-size: 14px; } .spInfo { gap: 6px; } .spArte { max-height: 96px; }
+  .spTexto small { display: none; } .spTexto h3 { font-size: 16px; } .spTexto .tipos { margin: 2px 0 3px; } .spTexto .tchip { font-size: 9px; }
+  .spGolpes { grid-template-columns: 1fr 1fr; gap: 2px; } .spGolpes li { font-size: 9px; padding: 1px 5px; border-left-width: 3px; }
+  .bAcoes .smbtn { padding: 4px 6px; font-size: 11px; } .bPainel .bSlots { gap: 3px; } .bPainel .slot { font-size: 10px; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .bFiltros { flex-direction: column; align-items: stretch; } .bFiltros .search { flex-basis: auto; }
+  .bCorpo { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .spArte { max-height: 110px; }
+}

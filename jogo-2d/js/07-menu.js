@@ -114,7 +114,8 @@ function fillRandom(){
 
 /* ----- Montagem de equipe ----- */
 let bFilter = 'all', bQuery = '';
-function openBuilder(){ show('builder'); renderChips(); renderGrid(); }
+let bFoco = null;   // o Pokémon que aparece no painel 1P
+function openBuilder(){ bFoco = null; show('builder'); renderChips(); renderGrid(); }
 $('#bBack').onclick = () => { show('home'); renderHome(); };
 $('#bRand').onclick = () => { S.team = []; fillRandom(); renderGrid(); };
 $('#bClear').onclick = () => { S.team = []; save(); renderGrid(); };
@@ -142,7 +143,39 @@ function renderGrid(){
       <div class="mini"><span>HP</span>${statBar(p.hp,'#3ddc84')}<span>ATQ</span>${statBar(p.atk,'#ff7a45')}<span>DEF</span>${statBar(p.def,'#3b7bff')}<span>VEL</span>${statBar(p.spe,'#ffd23f')}</div>
     </div>`;
   }).join('') || '<p class="hint">Nenhum Pokémon encontrado.</p>';
-  $('#bGrid').querySelectorAll('.card').forEach(c => c.onclick = () => openDetail(+c.dataset.id));
+  // tocar na carta põe ou tira da equipe (igual à seleção do 3D); passar o mouse mostra no painel
+  $('#bGrid').querySelectorAll('.card').forEach(c => {
+    c.onclick = () => alternarNaEquipe(+c.dataset.id);
+    c.onmouseenter = () => { if (!isTouch) { bFoco = +c.dataset.id; renderPainel(); } };
+  });
+  renderPainel();
+}
+function alternarNaEquipe(id){
+  const idx = S.team.indexOf(id);
+  if (idx >= 0) S.team.splice(idx, 1); else if (S.team.length < S.size) S.team.push(id);
+  bFoco = id; save(); sfx('click'); renderGrid();
+}
+// painel 1P: arte grande, nome, tipos e golpes do Pokémon em foco, e os espaços da equipe
+function renderPainel(){
+  const id = bFoco || S.team[S.team.length - 1] || POKES[0].id, p = BYID[id], noTime = S.team.includes(id);
+  let slots = '';
+  for (let i = 0; i < S.size; i++) {
+    const q = BYID[S.team[i]];
+    slots += q ? `<div class="slot full" data-i="${i}">${sprHTML(q, 40)}<span class="x">✕</span></div>` : `<div class="slot">${i + 1}</div>`;
+  }
+  $('#bPainel').innerHTML = `
+    <div class="spTopo"><span class="spTag">1P</span><span class="spCtrl">Sua equipe</span><span class="spConta">${S.team.length}/${S.size}</span></div>
+    <div class="spInfo">
+      <img class="spArte" src="${ARTE_HOME(id)}" alt="" onerror="this.style.visibility='hidden'">
+      <div class="spTexto"><small>#${pad3(id)}</small><h3>${p.name}</h3><div class="tipos">${p.types.map(typeChip).join('')}</div>
+        <ul class="spGolpes">${p.moves.map(n => `<li style="--c:${TYPES[MV[n].t][1]}">${MV[n].n}</li>`).join('')}</ul></div>
+    </div>
+    <div class="bAcoes"><button class="smbtn ${noTime ? '' : 'go'}" id="pAlterna">${noTime ? 'Tirar da equipe' : S.team.length >= S.size ? 'Equipe cheia' : '+ Pôr na equipe'}</button>
+      <button class="smbtn" id="pDetalhe">Ver detalhes</button></div>
+    <div class="slots bSlots">${slots}</div>`;
+  $('#pAlterna').onclick = () => alternarNaEquipe(id);
+  $('#pDetalhe').onclick = () => openDetail(id);
+  $('#bPainel').querySelectorAll('.slot.full').forEach(s => s.onclick = () => { S.team.splice(+s.dataset.i, 1); save(); renderGrid(); });
 }
 function moveDesc(m){
   const x = [KIND_PT[m.k]];
