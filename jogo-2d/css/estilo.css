@@ -152,7 +152,6 @@ body.touch #ultBtn .nm,body.touch #ultBtn .key{display:none}
 #joyB{position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff44;display:none;transform:translate(-50%,-50%);pointer-events:none}
 #joyK{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffffffaa;left:50%;top:50%;transform:translate(-50%,-50%)}
 body.touch .moves{grid-template-columns:repeat(2,78px);gap:10px;right:14px;bottom:16px}
-body.touch .moves~.jb{}
 body.touch .mb{height:70px}
 body.touch .mb .key,body.touch .help{display:none}
 @media(max-width:720px){
@@ -307,3 +306,46 @@ body.touch #btnOpcoes { grid-column: 3 / 5; }   /* no celular o bloco Controles 
   #btnOpcoes { grid-column: 1; grid-row: 5; } #btnCtrl { grid-column: 2; grid-row: 5; }
   body.touch #btnOpcoes { grid-column: 1 / 3; }
 }
+/* =========================================================
+   PAUSA igual à do jogo 3D
+   ========================================================= */
+#modal.pausa2d { background: linear-gradient(90deg, rgba(5,9,20,.94), rgba(5,9,20,.78) 50%, rgba(5,9,20,.55)); }
+#modal.pausa2d .mbox { max-width: 1000px; background: none; border: 0; padding: 0; overflow: visible; }
+.psMenu { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 1.1fr); gap: 30px; align-items: start; animation: psEntra .25s ease-out; }
+@keyframes psEntra { from { transform: translateX(-24px); opacity: 0; } }
+.psOpcoes { display: flex; flex-direction: column; gap: 8px; }
+.psTitulo { position: relative; align-self: flex-start; padding-right: 32px; font-family: Rubik, system-ui, sans-serif; font-weight: 900; font-style: italic; font-size: 46px; line-height: 1; text-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.psTitulo::after { content: ''; position: absolute; right: 0; top: 4px; bottom: 4px; width: 9px; background: #e8424f; transform: skewX(-18deg); }
+.psModo { font-size: 12px; color: #9fb4e0; margin-bottom: 8px; }
+.psBtn { display: flex; align-items: stretch; gap: 12px; padding: 0; text-align: left; color: #fff; background: linear-gradient(90deg, rgba(30,42,80,.95), rgba(16,24,49,.8));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transition: transform .12s, background .12s; }
+.psBtn > span { padding: 8px 18px 8px 0; }
+.psIco { width: 46px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 18px; background: var(--c); }
+.psBtn b { display: block; font-size: 17px; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.psBtn small { display: block; font-size: 11px; opacity: .7; }
+.psBtn:hover, .psBtn:focus { transform: translateX(10px); outline: none; background: linear-gradient(90deg, var(--c), rgba(16,24,49,.85) 80%); }
+.psPainel { max-height: 86vh; overflow-y: auto; padding: 14px 16px; border-top: 4px solid #e8424f; border-radius: 0 0 8px 8px; background: rgba(11,18,38,.92); }
+.psPainel h3 { margin: 2px 0 6px; font-size: 12px; letter-spacing: 2px; color: #9fb4e0; }
+.psPainel h3 span { letter-spacing: 0; color: rgba(255,255,255,.6); }
+.psMapa { font-size: 12px; color: #c9d6f2; margin-bottom: 8px; }
+.psTime { margin-bottom: 10px; }
+.psTime > b { display: block; margin-bottom: 3px; font-size: 12px; color: var(--t); }
+.psLinha { display: grid; grid-template-columns: 30px minmax(0, 1fr) 110px 40px; align-items: center; gap: 8px; padding: 2px 6px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.psLinha.ativo { background: rgba(255,255,255,.08); } .psLinha.caido { opacity: .4; }
+.psLinha img, .psLinha .fallback { width: 30px; height: 30px; object-fit: contain; }
+.psLinha span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.psLinha i { height: 8px; border-radius: 4px; overflow: hidden; background: rgba(0,0,0,.5); } .psLinha em { display: block; height: 100%; }
+.psLinha small { text-align: right; font-size: 12px; }
+.psGolpes { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.psGolpes li { padding: 5px 8px; border-left: 4px solid var(--c); border-radius: 4px; background: rgba(255,255,255,.05); font-size: 12px; font-weight: 700; }
+.psGolpes li small { display: block; font-size: 10px; font-weight: 400; opacity: .65; }
+.psDica { font-size: 12px; color: #c9d6f2; } .psDica b { color: var(--yel); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .psMenu { gap: 14px; grid-template-columns: minmax(190px, .85fr) minmax(0, 1.15fr); }
+  .psTitulo { font-size: 28px; } .psModo { margin-bottom: 2px; }
+  .psOpcoes { gap: 5px; } .psBtn > span { padding: 4px 12px 4px 0; } .psBtn b { font-size: 13px; } .psBtn small { display: none; } .psIco { width: 34px; font-size: 14px; }
+  .psPainel { max-height: 90vh; padding: 8px 10px; } .psPainel h3 { margin-bottom: 4px; font-size: 10px; } .psMapa { display: none; }
+  .psLinha { grid-template-columns: 22px minmax(0, 1fr) 64px 32px; font-size: 11px; gap: 5px; padding: 1px 4px; } .psLinha img, .psLinha .fallback { width: 22px; height: 22px; }
+  .psTime { margin-bottom: 4px; } .psGolpes { gap: 3px; margin-bottom: 4px; } .psGolpes li { padding: 2px 6px; font-size: 11px; } .psDica { display: none; }
+}
+@media (max-width: 600px) and (orientation: portrait) { .psMenu { grid-template-columns: 1fr; } .psPainel { max-height: 45vh; } }

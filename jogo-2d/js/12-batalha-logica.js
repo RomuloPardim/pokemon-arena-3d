@@ -145,13 +145,44 @@ function togglePause(){
   if (!G || G.over || !G.started) return;
   G.paused = !G.paused;
   if (G.paused) {
-    openModal(`<div class="dname" style="text-align:center">PAUSADO</div>
-      <p class="hint" style="margin-top:8px">📍 ${MAP.nome}: ${MAP.mecanica}</p>
-      <div class="row" style="margin-top:12px"><button class="smbtn" id="pSom">${S.som ? '🔊 Som ligado' : '🔇 Som desligado'}</button><button class="smbtn" id="pMus">${S.musica ? '🎵 Música ligada' : '🎵 Música desligada'}</button></div>
-      <div class="mfoot"><button class="smbtn" id="pQuit">Sair para o menu</button><button class="smbtn go" id="pGo">Continuar</button></div>`);
-    $('#pGo').onclick = togglePause; $('#pQuit').onclick = quitBattle;
-    $('#pSom').onclick = () => { S.som = !S.som; save(); $('#pSom').textContent = S.som ? '🔊 Som ligado' : '🔇 Som desligado'; paintAudio(); };
-    $('#pMus').onclick = () => { S.musica = !S.musica; save(); $('#pMus').textContent = S.musica ? '🎵 Música ligada' : '🎵 Música desligada'; paintAudio(); };
+    // painel da direita: os dois times com a vida de cada Pokémon
+    const times = [0, 1].map(ti => `<div class="psTime" style="--t:${ti === 0 ? '#3b7bff' : '#ff4d6a'}"><b>${ti === 0 ? 'VOCÊ' : 'CPU'}</b>` +
+      G.teams[ti].f.map((f, i) => {
+        const v = Math.max(0, f.hp / f.maxhp), cor = v > .5 ? '#3ddc84' : v > .2 ? '#ffc93a' : '#ff4a5a';
+        return `<div class="psLinha ${f.alive ? '' : 'caido'} ${i === G.teams[ti].a ? 'ativo' : ''}">${sprHTML(f.p, 30)}<span>${f.p.name}</span>
+          <i><em style="width:${v*100}%;background:${cor}"></em></i><small>${Math.round(v*100)}%</small></div>`;
+      }).join('') + '</div>').join('');
+    const eu = active(0);
+    const golpes = eu ? eu.moves.map(m => `<li style="--c:${TYPES[m.t][1]}">${m.n}<small>${TYPES[m.t][0]}</small></li>`).join('') : '';
+    const dicas = ['Pegue os <b>itens</b> que aparecem no mapa.', 'Toque no retrato do seu time para <b>trocar</b> de Pokémon.', 'O <b>pulo</b> também serve para esquivar.', 'A barra da <b>Ultimate</b> enche quando você bate e apanha.'];
+    const botao = (id, cor, ico, nome, sub) => `<button class="psBtn" id="${id}" style="--c:${cor}"><i class="psIco">${ico}</i><span><b>${nome}</b><small>${sub}</small></span></button>`;
+    openModal(`<div class="psMenu">
+      <div class="psOpcoes">
+        <h2 class="psTitulo">PAUSA</h2>
+        <p class="psModo">Contra a CPU · ${NOME_DIFIC[S.diff]} · ${S.size} contra ${S.size}</p>
+        ${botao('pGo', '#2fbf62', '▶', 'Continuar', 'Voltar para a luta')}
+        ${botao('pSom', '#3a7bff', '🔊', 'Som', S.som ? 'Ligado' : 'Desligado')}
+        ${botao('pMus', '#f29a2e', '🎵', 'Música', S.musica ? 'Ligada' : 'Desligada')}
+        ${botao('pQuit', '#e8424f', '⏏', 'Sair da luta', 'Volta para o menu')}
+      </div>
+      <div class="psPainel">
+        <h3>ESTA BATALHA <span>· ${MAP.nome}</span></h3>
+        <p class="psMapa">${MAP.mecanica}</p>
+        ${times}
+        <h3>GOLPES DE ${eu ? eu.p.name.toUpperCase() : ''}</h3>
+        <ul class="psGolpes">${golpes}</ul>
+        <p class="psDica">Dica: ${dicas[Math.floor(Math.random() * dicas.length)]}</p>
+      </div></div>`);
+    $('#modal').classList.add('pausa2d');
+    $('#pGo').onclick = togglePause;
+    $('#pQuit').onclick = () => {   // sair pede dois toques, para não perder a luta sem querer
+      const b = $('#pQuit'), rot = b.querySelector('b');
+      if (b.dataset.confirmar) { quitBattle(); return; }
+      b.dataset.confirmar = '1'; rot.textContent = 'Sair? Toque de novo';
+      setTimeout(() => { delete b.dataset.confirmar; rot.textContent = 'Sair da luta'; }, 3000);
+    };
+    $('#pSom').onclick = () => { S.som = !S.som; save(); $('#pSom small').textContent = S.som ? 'Ligado' : 'Desligado'; paintAudio(); };
+    $('#pMus').onclick = () => { S.musica = !S.musica; save(); $('#pMus small').textContent = S.musica ? 'Ligada' : 'Desligada'; paintAudio(); };
   } else closeModal();
 }
 function quitBattle(){ fecharEscolha2D(); cv.classList.remove('ko'); G = null; closeModal(); held.fill(false); show('home'); renderHome(); }

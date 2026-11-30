@@ -193,6 +193,6 @@ function openDetail(id){
   };
 }
 function openModal(html){ $('#mbox').innerHTML = html; $('#modal').classList.remove('hidden'); }
-function closeModal(){ $('#modal').classList.add('hidden'); }
+function closeModal(){ $('#modal').classList.add('hidden'); $('#modal').classList.remove('pausa2d'); }
 $('#modal').onclick = e => { if (e.target.id === 'modal' && !G) closeModal(); };
 
